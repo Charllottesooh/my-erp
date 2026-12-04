@@ -1,6 +1,51 @@
 <!DOCTYPE html>
 <!-- saved from url=(0040)https://charllottesooh.github.io/my-erp/ -->
-<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="ko"><head>
+<!-- 가맹점통합관리 전환 (2026-12-04): 조회 전용 -->
+<style>
+#hubRO{position:fixed;inset:0;background:rgba(15,18,25,.6);z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:16px}
+#hubRO .bx{background:#fff;border-radius:20px;padding:40px 36px;max-width:560px;width:100%;text-align:center;font-family:'Pretendard','Malgun Gothic',sans-serif;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+#hubRO .ic{width:64px;height:64px;border-radius:16px;background:#C8102E;color:#fff;font:800 24px sans-serif;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+#hubRO h2{margin:0 0 16px;font-size:24px;line-height:1.45;color:#16181D}
+#hubRO h2 b{color:#C8102E}
+#hubRO p{font-size:16px;line-height:1.7;color:#3C414B;margin:0 0 26px}
+#hubRO a{display:inline-block;background:#C8102E;color:#fff;padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;margin:4px}
+#hubRO button{background:#F0F1F4;color:#3C414B;border:0;padding:14px 22px;border-radius:12px;font-size:15px;margin:4px;cursor:pointer}
+#hubROBar{position:fixed;left:0;right:0;top:0;z-index:2147483645;background:#C8102E;color:#fff;text-align:center;padding:7px 10px;font:600 13px 'Pretendard',sans-serif}
+#hubROBar a{color:#fff;text-decoration:underline;margin-left:8px}
+@media print{#hubRO,#hubROBar{display:none}}
+</style>
+<script>
+(function () {
+  var HUB = 'https://charllottesooh.github.io/franchise-hub/';
+  window.__HUB_READONLY = true;
+  function msg() { alert('기존 앱은 조회만 가능합니다.\n입력·수정·삭제는 가맹점통합관리에서 해주세요.'); }
+  function show() {
+    if (document.getElementById('hubRO')) return;
+    var o = document.createElement('div'); o.id = 'hubRO';
+    o.innerHTML = '<div class="bx"><div class="ic">22</div><h2>2026년 12월 3일까지 사용한 앱입니다.<br><b>2026년 12월 4일부터 가맹점통합관리 앱으로 통합</b>되었습니다.</h2><p>기존 앱은 <b>조회만 가능</b>합니다.<br>입력·수정·삭제는 가맹점통합관리에서 해주세요.</p><a href="' + HUB + '">가맹점통합관리로 이동</a><button type="button" id="hubROClose">조회만 하기</button></div>';
+    document.body.appendChild(o);
+    document.getElementById('hubROClose').onclick = function () { o.remove(); };
+    var b = document.createElement('div'); b.id = 'hubROBar';
+    b.innerHTML = '조회 전용 — 2026년 12월 4일부터 가맹점통합관리로 통합되었습니다.<a href="' + HUB + '">가맹점통합관리 열기</a>';
+    document.body.appendChild(b);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  // 입력·수정·삭제로 보이는 버튼은 누르기 전에 막음
+  var KW = /(저장|삭제|등록|추가|업로드|일괄|반영|전송|동기화|복원|수정|편집)/;
+  var FN = /(save|delete|upload|import|[sS]ync|restore|edit|Edit|open[A-Z][a-zA-Z]*(Form|Add)|add[A-Z(]|del[A-Z(])/;
+  function guard(e) {
+    var el = e.target.closest && e.target.closest('button,a,[onclick],label,input[type=file],input[type=submit]');
+    if (!el || el.closest('#hubRO,#hubROBar')) return;
+    var oc = el.getAttribute('onclick') || '';
+    var t = (el.textContent || el.value || el.title || '').trim();
+    if (KW.test(t) || FN.test(oc) || el.type === 'file' || el.type === 'submit') { e.preventDefault(); e.stopImmediatePropagation(); msg(); }
+  }
+  document.addEventListener('click', guard, true);
+  document.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); msg(); }, true);
+})();
+</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>거래관리시스템 v4.0</title>
@@ -1496,4 +1541,11 @@ bootApp();
 <!-- ===== /Workspace Sidebar ===== -->
 
 
+
+<script>
+/* 가맹점통합관리 전환: 기존 앱의 저장 경로 차단 (조회 전용) */
+  try { if (typeof svDB === 'function') window.svDB = function () { console.warn('[조회 전용] svDB 차단'); return Promise.resolve(false); }; } catch (e) {}
+  try { if (typeof fbSave === 'function') window.fbSave = function () { console.warn('[조회 전용] fbSave 차단'); return Promise.resolve(false); }; } catch (e) {}
+  try { if (typeof fbSaveDebounced === 'function') window.fbSaveDebounced = function () { console.warn('[조회 전용] fbSaveDebounced 차단'); return Promise.resolve(false); }; } catch (e) {}
+</script>
 </body></html>
